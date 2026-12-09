@@ -19,10 +19,10 @@ def check_data_and_preprocessing():
         assert np.allclose(post_mean, 0.0, atol=1e-12)
         assert np.allclose(post_std, 1.0, atol=1e-12)
 
-        print(f"dataset: {data_name}")
-        print(f"pre mean: {mean}, std: {std}")
-        print(f"post mean: {post_mean}, std: {post_std}")
-        print("-" * 60)
+        #print(f"dataset: {data_name}")
+        #print(f"pre mean: {mean}, std: {std}")
+        #print(f"post mean: {post_mean}, std: {post_std}")
+        #print("-" * 60)
 
 if __name__ == "__main__":
     check_data_and_preprocessing()
