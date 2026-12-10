@@ -1,0 +1,6 @@
+logreg check ok
+max prob diff: 0.0
+grad_w shape: (2,), grad_b type: float
+nn check ok
+max prob diff: 0.0
+grad_W1: (4, 2), grad_b1: (4,), grad_W2: (1, 4), grad_b2: (1,)
