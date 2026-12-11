@@ -151,7 +151,7 @@ for d in dataset:
             "final_train_error": train_err,
             "final_val_error": val_err,
             "w": clf.coef_.reshape(-1).tolist(),
-            "b": clf.intercept_[0],
+            "b": float(clf.intercept_[0]),
             "finished": True,
         }
         svm_candidates.append(cand)
@@ -161,8 +161,8 @@ for d in dataset:
     for c in svm_candidates:
         if best_svm is None:
             best_svm = c
-        elif c["val_error"] < best_svm["val_error"]:
+        elif c["final_val_error"] < best_svm["final_val_error"]:
             best_svm = c
-        elif c["val_error"] == best_svm["val_error"]:
+        elif c["final_val_error"] == best_svm["final_val_error"]:
             if c["C"] < best_svm["C"]:
                 best_svm = c
