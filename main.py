@@ -166,3 +166,27 @@ for d in dataset:
         elif c["final_val_error"] == best_svm["final_val_error"]:
             if c["C"] < best_svm["C"]:
                 best_svm = c
+    
+    print(f"[{d}]")
+    for c in logreg_candidates:
+        print(f"  logreg | lambda={c['lmbda']} | train_err={c['final_train_error']:.4f} | val_err={c['final_val_error']:.4f} | val_bce={c['final_val_bce']:.4f}")
+    print(f"  -> selected logreg: lambda={best_logreg['lmbda']} (val_err={best_logreg['final_val_error']:.4f})")
+
+    for c in nn_candidates:
+        print(f"  nn | h={c['h']}, lambda={c['lmbda']} | train_err={c['mean_train_error']:.4f} | val_err={c['mean_val_error']:.4f} +- {c['std_val_error']:.4f}")
+    print(f"  -> selected nn: h={best_nn['h']}, lambda={best_nn['lmbda']} (val_err={best_nn['mean_val_error']:.4f} +- {best_nn['std_val_error']:.4f})")
+
+    for c in svm_candidates:
+        print(f"  svm | C={c['C']} | train_err={c['final_train_error']:.4f} | val_err={c['final_val_error']:.4f}")
+    print(f"  -> selected svm: C={best_svm['C']} (val_err={best_svm['final_val_error']:.4f})\n")
+
+    results[d] = {
+        "scaler_mean": mean.tolist(),
+        "scaler_std": std.tolist(),
+        "logreg": {"candidates": logreg_candidates, "selected": best_logreg},
+        "nn": {"candidates": nn_candidates, "selected": best_nn},
+        "svm": {"candidates": svm_candidates, "selected": best_svm},
+    }
+
+with open(Path("results") / "experiment_1.json", "w", encoding="utf-8") as f:
+    json.dump(results, f, indent=2)
