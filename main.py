@@ -7,10 +7,12 @@ from load_data import load_archive
 from src.preprocessing import fit_standardizer, apply_standardizer, map_features
 from src.metrics import classification_error, sigmoid, binary_cross_entropy
 from src.models import train_logreg, train_nn, logreg_logits, nn_logits
+from src.plotting import generate_all_plots
 
 Path("results").mkdir(parents=True, exist_ok=True)
 dataset = ("linear", "xor", "circles")
 results_a = {}
+selected_svm_models = {}
 lmbdas = [0.0, 1e-3, 1e-2]
 
 for d in dataset:
@@ -135,6 +137,7 @@ for d in dataset:
                 best_nn = c
 
     svm_candidates = []
+    fitted_svms = {}
     C = (0.1, 1.0, 10.0)
 
     for c in C:
@@ -154,9 +157,9 @@ for d in dataset:
             "finished": True,
         }
         svm_candidates.append(cand)
+        fitted_svms[c] = clf
 
     best_svm = None
-
     for c in svm_candidates:
         if best_svm is None:
             best_svm = c
@@ -165,14 +168,22 @@ for d in dataset:
         elif c["final_val_error"] == best_svm["final_val_error"]:
             if c["C"] < best_svm["C"]:
                 best_svm = c
-    
+
+    selected_svm_models[d] = fitted_svms[best_svm["C"]]
+
     print(f"[{d}]")
     for c in logreg_candidates:
-        print(f"  logreg | lambda={c['lmbda']} | train_err={c['final_train_error']:.4f} | val_err={c['final_val_error']:.4f} | val_bce={c['final_val_bce']:.4f}")
+        if c["finished"]:
+            print(f"  logreg | lambda={c['lmbda']} | train_err={c['final_train_error']:.4f} | val_err={c['final_val_error']:.4f} | val_bce={c['final_val_bce']:.4f}")
+        else:
+            print(f"  logreg | lambda={c['lmbda']} | FAILED (nonfinite)")
     print(f"  -> selected logreg: lambda={best_logreg['lmbda']} (val_err={best_logreg['final_val_error']:.4f})")
 
     for c in nn_candidates:
-        print(f"  nn | h={c['h']}, lambda={c['lmbda']} | train_err={c['mean_train_error']:.4f} | val_err={c['mean_val_error']:.4f} +- {c['std_val_error']:.4f}")
+        if c["finished"]:
+            print(f"  nn | h={c['h']}, lambda={c['lmbda']} | train_err={c['mean_train_error']:.4f} | val_err={c['mean_val_error']:.4f} +- {c['std_val_error']:.4f}")
+        else:
+            print(f"  nn | h={c['h']}, lambda={c['lmbda']} | FAILED (nonfinite)")
     print(f"  -> selected nn: h={best_nn['h']}, lambda={best_nn['lmbda']} (val_err={best_nn['mean_val_error']:.4f} +- {best_nn['std_val_error']:.4f})")
 
     for c in svm_candidates:
@@ -291,10 +302,7 @@ for d in dataset:
     nn_mean_test_bce = float(np.mean(nn_test_bces))
     nn_std_test_bce = float(np.std(nn_test_bces, ddof=1))
     sel_svm = results_a[d]["svm"]["selected"]
-    w = np.array(sel_svm["w"])
-    b = sel_svm["b"]
-    pred = (X_test_std @ w + b >= 0).astype(int)
-    svm_test_err = classification_error(pred, y_test)
+    svm_test_err = classification_error(selected_svm_models[d].predict(X_test_std), y_test)
 
     results_c[d] = {
         "logreg": {
@@ -371,3 +379,5 @@ for d in dataset:
 
 with open(Path("results") / "experiment_c.json", "w", encoding="utf-8") as f:
     json.dump(results_c, f, indent=2)
+
+generate_all_plots()

@@ -10,7 +10,12 @@ def check_data_and_preprocessing():
     for data_name in datasets:
         path = Path("data") / f"{data_name}.npz"
         data = load_archive(path)
-        
+
+        for split in ("train", "val", "test"):
+            X_s, y_s = data[f"X_{split}"], data[f"y_{split}"]
+            assert np.all(np.isfinite(X_s)), f"non finite values in {data_name} X_{split}"
+            assert set(np.unique(y_s)).issubset({0, 1}), f"invalid labels in {data_name} y_{split}"
+
         X_train = data["X_train"]
         mean, std = fit_standardizer(X_train)
         X_train_std = apply_standardizer(X_train, mean, std)
@@ -21,8 +26,9 @@ def check_data_and_preprocessing():
         assert np.allclose(post_std, 1.0, atol=1e-12)
 
         print(f"dataset: {data_name}")
-        print(f"pre mean: {mean}, std: {std}")
-        print(f"post mean: {post_mean}, std: {post_std}")
+        print(f"  shapes: train={data['X_train'].shape}, val={data['X_val'].shape}, test={data['X_test'].shape} | finite=True | labels_ok=True")
+        print(f"  pre mean: {mean}, std: {std}")
+        print(f"  post mean: {post_mean}, std: {post_std}")
     
 def check_models_and_gradients():
     path = Path("data") / "xor.npz"
