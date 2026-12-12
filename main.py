@@ -5,8 +5,8 @@ import numpy as np
 from sklearn.svm import SVC
 from load_data import load_archive
 from src.preprocessing import fit_standardizer, apply_standardizer, map_features
-from src.metrics import classification_error
-from src.models import train_logreg, train_nn
+from src.metrics import classification_error, sigmoid, binary_cross_entropy
+from src.models import train_logreg, train_nn, logreg_logits, nn_logits
 
 Path("results").mkdir(parents=True, exist_ok=True)
 dataset = ("linear", "xor", "circles")
@@ -250,3 +250,124 @@ for d in ("xor", "circles"):
 
 with open(Path("results") / "experiment_b.json", "w", encoding="utf-8") as f:
     json.dump(results_b, f, indent=2)
+
+results_c = {}
+
+for d in dataset:
+    data = load_archive(Path("data") / f"{d}.npz")
+    y_test = data["y_test"]
+    mean = np.array(results_a[d]["scaler_mean"])
+    std = np.array(results_a[d]["scaler_std"])
+    X_test_std = apply_standardizer(data["X_test"], mean, std)
+    sel_lr = results_a[d]["logreg"]["selected"]
+    w = np.array(sel_lr["w"])
+    b = sel_lr["b"]
+    z_test = logreg_logits(X_test_std, w, b)
+    p_test = sigmoid(z_test)
+    lr_test_err = classification_error(p_test, y_test)
+    lr_test_bce = binary_cross_entropy(z_test, y_test)
+    sel_nn = results_a[d]["nn"]["selected"]
+    nn_test_errs = []
+    nn_test_bces = []
+    nn_train_bces = []
+    nn_val_bces = []
+    nn_times = []
+
+    for run in sel_nn["runs"]:
+        W1 = np.array(run["W1"])
+        b1 = np.array(run["b1"])
+        W2 = np.array(run["W2"])
+        b2 = np.array(run["b2"])
+        z_test = nn_logits(X_test_std, W1, b1, W2, b2)
+        p_test = sigmoid(z_test)
+        nn_test_errs.append(classification_error(p_test, y_test))
+        nn_test_bces.append(binary_cross_entropy(z_test, y_test))
+        nn_train_bces.append(run["final_train_bce"])
+        nn_val_bces.append(run["final_val_bce"])
+        nn_times.append(run["train_time_sec"])
+
+    nn_mean_test_err = float(np.mean(nn_test_errs))
+    nn_std_test_err = float(np.std(nn_test_errs, ddof=1))
+    nn_mean_test_bce = float(np.mean(nn_test_bces))
+    nn_std_test_bce = float(np.std(nn_test_bces, ddof=1))
+    sel_svm = results_a[d]["svm"]["selected"]
+    w = np.array(sel_svm["w"])
+    b = sel_svm["b"]
+    pred = (X_test_std @ w + b >= 0).astype(int)
+    svm_test_err = classification_error(pred, y_test)
+
+    results_c[d] = {
+        "logreg": {
+            "lmbda": sel_lr["lmbda"],
+            "train_error": sel_lr["final_train_error"],
+            "val_error": sel_lr["final_val_error"],
+            "test_error": lr_test_err,
+            "train_bce": sel_lr["final_train_bce"],
+            "val_bce": sel_lr["final_val_bce"],
+            "test_bce": lr_test_bce,
+            "train_time_sec": sel_lr["train_time_sec"],
+        },
+        "nn": {
+            "h": sel_nn["h"],
+            "lmbda": sel_nn["lmbda"],
+            "mean_train_error": sel_nn["mean_train_error"],
+            "std_train_error": sel_nn["std_train_error"],
+            "mean_val_error": sel_nn["mean_val_error"],
+            "std_val_error": sel_nn["std_val_error"],
+            "mean_test_error": nn_mean_test_err,
+            "std_test_error": nn_std_test_err,
+            "mean_train_bce": float(np.mean(nn_train_bces)),
+            "std_train_bce": float(np.std(nn_train_bces, ddof=1)),
+            "mean_val_bce": float(np.mean(nn_val_bces)),
+            "std_val_bce": float(np.std(nn_val_bces, ddof=1)),
+            "mean_test_bce": nn_mean_test_bce,
+            "std_test_bce": nn_std_test_bce,
+            "mean_train_time_sec": float(np.mean(nn_times)),
+            "std_train_time_sec": float(np.std(nn_times, ddof=1)),
+        },
+        "svm": {
+            "C": sel_svm["C"],
+            "train_error": sel_svm["final_train_error"],
+            "val_error": sel_svm["final_val_error"],
+            "test_error": svm_test_err,
+            "train_bce": None,
+            "val_bce": None,
+            "test_bce": None,
+            "train_time_sec": sel_svm["train_time_sec"],
+        },
+    }
+
+    print(f"[TEST - {d}]")
+    print(f"  logreg (lambda={sel_lr['lmbda']}) | test_err={lr_test_err:.4f} | test_bce={lr_test_bce:.4f}")
+    print(f"  nn (h={sel_nn['h']}, lambda={sel_nn['lmbda']}) | test_err={nn_mean_test_err:.4f} +- {nn_std_test_err:.4f} | test_bce={nn_mean_test_bce:.4f} +- {nn_std_test_bce:.4f}")
+    print(f"  svm (C={sel_svm['C']}) | test_err={svm_test_err:.4f}")
+
+    if d == "xor" or d == "circles":
+        X_test_phi_raw = map_features(data["X_test"], d)
+        mean_phi = np.array(results_b[d]["scaler_mean"])
+        std_phi = np.array(results_b[d]["scaler_std"])
+        X_test_phi = apply_standardizer(X_test_phi_raw, mean_phi, std_phi)
+        sel_lr_phi = results_b[d]["logreg"]["selected"]
+        w_phi = np.array(sel_lr_phi["w"])
+        b_phi = sel_lr_phi["b"]
+        z_test_phi = logreg_logits(X_test_phi, w_phi, b_phi)
+        p_test_phi = sigmoid(z_test_phi)
+        lr_phi_test_err = classification_error(p_test_phi, y_test)
+        lr_phi_test_bce = binary_cross_entropy(z_test_phi, y_test)
+
+        results_c[d]["logreg_phi"] = {
+            "lmbda": sel_lr_phi["lmbda"],
+            "train_error": sel_lr_phi["final_train_error"],
+            "val_error": sel_lr_phi["final_val_error"],
+            "test_error": lr_phi_test_err,
+            "train_bce": sel_lr_phi["final_train_bce"],
+            "val_bce": sel_lr_phi["final_val_bce"],
+            "test_bce": lr_phi_test_bce,
+            "train_time_sec": sel_lr_phi["train_time_sec"],
+        }
+        print(f"  logreg_phi (lambda={sel_lr_phi['lmbda']}) | test_err={lr_phi_test_err:.4f} | test_bce={lr_phi_test_bce:.4f}")
+
+    print()
+
+with open(Path("results") / "experiment_c.json", "w", encoding="utf-8") as f:
+    json.dump(results_c, f, indent=2)

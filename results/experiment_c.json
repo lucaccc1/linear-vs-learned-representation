@@ -1,0 +1,142 @@
+{
+  "linear": {
+    "logreg": {
+      "lmbda": 0.01,
+      "train_error": 0.0,
+      "val_error": 0.0,
+      "test_error": 0.0,
+      "train_bce": 0.1064211538958571,
+      "val_bce": 0.10289301827428628,
+      "test_bce": 0.10302166223520078,
+      "train_time_sec": 0.07059598900013953
+    },
+    "nn": {
+      "h": 2,
+      "lmbda": 0.001,
+      "mean_train_error": 0.0,
+      "std_train_error": 0.0,
+      "mean_val_error": 0.0,
+      "std_val_error": 0.0,
+      "mean_test_error": 0.0,
+      "std_test_error": 0.0,
+      "mean_train_bce": 0.022269294796844752,
+      "std_train_bce": 0.00794027094586449,
+      "mean_val_bce": 0.021316565912734328,
+      "std_val_bce": 0.007564065123409894,
+      "mean_test_bce": 0.021898077085377873,
+      "std_test_bce": 0.008349723349973337,
+      "mean_train_time_sec": 0.22044685533304195,
+      "std_train_time_sec": 0.002141582562044021
+    },
+    "svm": {
+      "C": 0.1,
+      "train_error": 0.0,
+      "val_error": 0.0,
+      "test_error": 0.0,
+      "train_bce": null,
+      "val_bce": null,
+      "test_bce": null,
+      "train_time_sec": 0.022732501000064076
+    }
+  },
+  "xor": {
+    "logreg": {
+      "lmbda": 0.01,
+      "train_error": 0.483,
+      "val_error": 0.477,
+      "test_error": 0.481,
+      "train_bce": 0.6928933636744508,
+      "val_bce": 0.692878214848722,
+      "test_bce": 0.6928832476422035,
+      "train_time_sec": 0.07756097600031353
+    },
+    "nn": {
+      "h": 16,
+      "lmbda": 0.001,
+      "mean_train_error": 0.10877777777777779,
+      "std_train_error": 0.0001924500897298781,
+      "mean_val_error": 0.10766666666666667,
+      "std_val_error": 0.0007637626158259741,
+      "mean_test_error": 0.10833333333333334,
+      "std_test_error": 0.0005773502691896263,
+      "mean_train_bce": 0.35845458164158767,
+      "std_train_bce": 0.0011392207675812072,
+      "mean_val_bce": 0.36351387529483475,
+      "std_val_bce": 0.001079677904186914,
+      "mean_test_bce": 0.35741615123505405,
+      "std_test_bce": 0.0023788660093364456,
+      "mean_train_time_sec": 0.9240437740002866,
+      "std_train_time_sec": 0.0010632021555499267
+    },
+    "svm": {
+      "C": 0.1,
+      "train_error": 0.4855,
+      "val_error": 0.4815,
+      "test_error": 0.481,
+      "train_bce": null,
+      "val_bce": null,
+      "test_bce": null,
+      "train_time_sec": 0.4710218150012224
+    },
+    "logreg_phi": {
+      "lmbda": 0.01,
+      "train_error": 0.10883333333333334,
+      "val_error": 0.1065,
+      "test_error": 0.109,
+      "train_bce": 0.38654761622560907,
+      "val_bce": 0.39490787268684147,
+      "test_bce": 0.38037277041117845,
+      "train_time_sec": 0.07594948899895826
+    }
+  },
+  "circles": {
+    "logreg": {
+      "lmbda": 0.01,
+      "train_error": 0.49133333333333334,
+      "val_error": 0.496,
+      "test_error": 0.499,
+      "train_bce": 0.6929731453101061,
+      "val_bce": 0.6931097525078391,
+      "test_bce": 0.6930691688458848,
+      "train_time_sec": 0.06953743899975962
+    },
+    "nn": {
+      "h": 16,
+      "lmbda": 0.001,
+      "mean_train_error": 0.051277777777777776,
+      "std_train_error": 9.622504486493904e-05,
+      "mean_val_error": 0.05050000000000001,
+      "std_val_error": 8.498374721940739e-18,
+      "mean_test_error": 0.045000000000000005,
+      "std_test_error": 8.498374721940739e-18,
+      "mean_train_bce": 0.2522657550187338,
+      "std_train_bce": 0.0022058056850559667,
+      "mean_val_bce": 0.2544107275718355,
+      "std_val_bce": 0.004404703291885603,
+      "mean_test_bce": 0.24332347484294217,
+      "std_test_bce": 0.0006019013759700784,
+      "mean_train_time_sec": 0.9241650163336695,
+      "std_train_time_sec": 0.02679994350335821
+    },
+    "svm": {
+      "C": 0.1,
+      "train_error": 0.49133333333333334,
+      "val_error": 0.496,
+      "test_error": 0.499,
+      "train_bce": null,
+      "val_bce": null,
+      "test_bce": null,
+      "train_time_sec": 0.36946092899961513
+    },
+    "logreg_phi": {
+      "lmbda": 0.001,
+      "train_error": 0.051833333333333335,
+      "val_error": 0.051,
+      "test_error": 0.045,
+      "train_bce": 0.24283891452028525,
+      "val_bce": 0.24463751005411175,
+      "test_bce": 0.23529355002190566,
+      "train_time_sec": 0.07499157600068429
+    }
+  }
+}
