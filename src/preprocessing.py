@@ -8,3 +8,15 @@ def fit_standardizer(X_train):
 
 def apply_standardizer(X, mean, std):
     return (X - mean) / std
+
+def map_features(X, dataset):
+    x1 = X[:, 0]
+    x2 = X[:, 1]
+    if dataset == "xor":
+        x3 = x1 * x2
+    elif dataset == "circles":
+        x3 = x1**2 + x2**2
+    else:
+        raise ValueError("unknown dataset")
+    
+    return np.column_stack((x1, x2, x3))
