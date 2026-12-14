@@ -641,7 +641,7 @@
               0.107
             ]
           },
-          "train_time_sec": 0.10240116899876739,
+          "train_time_sec": 0.0825704989983933,
           "final_train_error": 0.10883333333333334,
           "final_val_error": 0.107,
           "final_train_bce": 0.37921412144295785,
@@ -1276,7 +1276,7 @@
               0.107
             ]
           },
-          "train_time_sec": 0.08558702600021206,
+          "train_time_sec": 0.07630758699815487,
           "final_train_error": 0.10883333333333334,
           "final_val_error": 0.107,
           "final_train_bce": 0.3793483568106909,
@@ -1911,7 +1911,7 @@
               0.1065
             ]
           },
-          "train_time_sec": 0.09931110300021828,
+          "train_time_sec": 0.08026804199835169,
           "final_train_error": 0.10883333333333334,
           "final_val_error": 0.1065,
           "final_train_bce": 0.38654761622560907,
@@ -2547,7 +2547,7 @@
             0.1065
           ]
         },
-        "train_time_sec": 0.09931110300021828,
+        "train_time_sec": 0.08026804199835169,
         "final_train_error": 0.10883333333333334,
         "final_val_error": 0.1065,
         "final_train_bce": 0.38654761622560907,
@@ -3197,7 +3197,7 @@
               0.051
             ]
           },
-          "train_time_sec": 0.09695590899900708,
+          "train_time_sec": 0.07950839499972062,
           "final_train_error": 0.051833333333333335,
           "final_val_error": 0.051,
           "final_train_bce": 0.24200121623958246,
@@ -3832,7 +3832,7 @@
               0.051
             ]
           },
-          "train_time_sec": 0.08188780199998291,
+          "train_time_sec": 0.07760361799955717,
           "final_train_error": 0.051833333333333335,
           "final_val_error": 0.051,
           "final_train_bce": 0.24283891452028525,
@@ -4467,7 +4467,7 @@
               0.0515
             ]
           },
-          "train_time_sec": 0.08326270500037936,
+          "train_time_sec": 0.07832277999841608,
           "final_train_error": 0.052,
           "final_val_error": 0.0515,
           "final_train_bce": 0.26278743216018075,
@@ -5103,7 +5103,7 @@
             0.051
           ]
         },
-        "train_time_sec": 0.08188780199998291,
+        "train_time_sec": 0.07760361799955717,
         "final_train_error": 0.051833333333333335,
         "final_val_error": 0.051,
         "final_train_bce": 0.24283891452028525,

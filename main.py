@@ -8,7 +8,6 @@ from src.preprocessing import fit_standardizer, apply_standardizer, map_features
 from src.metrics import classification_error, sigmoid, binary_cross_entropy
 from src.models import train_logreg, train_nn, logreg_logits, nn_logits
 from src.plotting import generate_all_plots
-from src.table import generate_table
 from src.checks import check_data_and_preprocessing, check_models_and_gradients
 
 Path("results").mkdir(parents=True, exist_ok=True)
@@ -402,4 +401,3 @@ with open(Path("results") / "experiment_c.json", "w", encoding="utf-8") as f:
 check_data_and_preprocessing()
 check_models_and_gradients()
 generate_all_plots()
-generate_table()
