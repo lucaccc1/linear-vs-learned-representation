@@ -10,6 +10,9 @@ from src.models import train_logreg, train_nn, logreg_logits, nn_logits
 from src.plotting import generate_all_plots
 from src.checks import check_data_and_preprocessing, check_models_and_gradients
 
+check_data_and_preprocessing()
+check_models_and_gradients()
+
 Path("results").mkdir(parents=True, exist_ok=True)
 dataset = ("linear", "xor", "circles")
 results_a = {}
@@ -398,6 +401,4 @@ for d in dataset:
 with open(Path("results") / "experiment_c.json", "w", encoding="utf-8") as f:
     json.dump(results_c, f, indent=2)
 
-check_data_and_preprocessing()
-check_models_and_gradients()
 generate_all_plots()

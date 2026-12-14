@@ -3,8 +3,8 @@
 ## Reproduction command
 
 ```
-pip install -r requirements.txt
-python main.py
+Setup: `pip install -r requirements.txt`
+Reproduce everything: `python main.py`
 ```
 
 Run from the project root (where `main.py` is), with `data/` present
@@ -21,6 +21,7 @@ python load_data.py
 - NN: seeds `0, 1, 2` for every `(h, lambda)`, fixed explicitly in the loop in `main.py`
   and passed to `np.random.default_rng(seed)` in `init_nn_params`.
 - Logistic regression and SVM: no seed (zero init / deterministic solver).
+- Implementation checks (`src/checks.py`): seed 7 (random weights for the logistic-regression check and for the h=4 check network). They do not affect Experiments A, B, and C.
 
 ## Required Python packages
 
@@ -49,6 +50,8 @@ Installed versions: `numpy==2.5.5`, `matplotlib==3.11.2`, `scikit-learn==1.9.1` 
   user 0m32.353s
   sys 0m12.126s
   ```
+- Timings vary by about 10% between runs; all errors, losses and
+  learned parameters are deterministic and identical across runs.
 - Note: the `train_time_sec` values saved in the JSON files are the training time of each
   individual model (`time.perf_counter()` wrapped around the call to
   `train_logreg`/`train_nn`/`SVC.fit`) and include the periodic diagnostic evaluations
@@ -70,3 +73,4 @@ Each with splits `X_train, y_train, X_val, y_val, X_test, y_test` (6000/2000/100
 - `results/experiment_c.json` — errors/BCE/times of the selected models on train/val/test.
 - `plots/decision_boundaries.png` — 3x4 grid with the decision boundaries.
 - `plots/training_curves_xor.png` — training curves (objective, val BCE, errors) on xor.
+- `results/checks_section4_1_part1.txt`, `results/checks_section4_1_part2.txt`, `results/checks_section4_2.txt` — saved output of the implementation checks reported in Section 4 of the report (data/split checks, standardization checks, vectorized-vs-single-example and gradient-shape checks).

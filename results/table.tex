@@ -5,19 +5,19 @@
 \toprule
 Dataset & Model & Hyperparameters & Train err. & Val err. & Test err. & Test BCE & Train time (s) \\
 \midrule
-linear & LogReg & $\lambda=0.01$ & $0.000$ & $0.000$ & $0.000$ & $0.103$ & $0.072$ \\
- & NN & $h=2$, $\lambda=0.001$ & $0.000 \pm 0.000$ & $0.000 \pm 0.000$ & $0.000 \pm 0.000$ & $0.022 \pm 0.008$ & $0.218 \pm 0.001$ \\
- & SVM (linear) & $C=0.1$ & $0.000$ & $0.000$ & $0.000$ & --- & $0.023$ \\
+linear & LogReg & $\lambda=0.01$ & $0.000$ & $0.000$ & $0.000$ & $0.103$ & $0.071$ \\
+ & NN & $h=2$, $\lambda=0.001$ & $0.000 \pm 0.000$ & $0.000 \pm 0.000$ & $0.000 \pm 0.000$ & $0.022 \pm 0.008$ & $0.223 \pm 0.004$ \\
+ & SVM (linear) & $C=0.1$ & $0.000$ & $0.000$ & $0.000$ & --- & $0.024$ \\
 \midrule
-xor & LogReg & $\lambda=0.01$ & $0.483$ & $0.477$ & $0.481$ & $0.693$ & $0.073$ \\
- & NN & $h=16$, $\lambda=0.001$ & $0.109 \pm 0.000$ & $0.108 \pm 0.001$ & $0.108 \pm 0.001$ & $0.357 \pm 0.002$ & $1.146 \pm 0.001$ \\
- & SVM (linear) & $C=0.1$ & $0.485$ & $0.481$ & $0.481$ & --- & $0.469$ \\
- & LogReg + $\phi(x)$ & $\lambda=0.01$ & $0.109$ & $0.106$ & $0.109$ & $0.380$ & $0.076$ \\
+xor & LogReg & $\lambda=0.01$ & $0.483$ & $0.477$ & $0.481$ & $0.693$ & $0.076$ \\
+ & NN & $h=16$, $\lambda=0.001$ & $0.109 \pm 0.000$ & $0.108 \pm 0.001$ & $0.108 \pm 0.001$ & $0.357 \pm 0.002$ & $1.281 \pm 0.106$ \\
+ & SVM (linear) & $C=0.1$ & $0.485$ & $0.481$ & $0.481$ & --- & $0.475$ \\
+ & LogReg + $\phi(x)$ & $\lambda=0.01$ & $0.109$ & $0.106$ & $0.109$ & $0.380$ & $0.080$ \\
 \midrule
-circles & LogReg & $\lambda=0.01$ & $0.491$ & $0.496$ & $0.499$ & $0.693$ & $0.069$ \\
- & NN & $h=16$, $\lambda=0.001$ & $0.051 \pm 0.000$ & $0.051 \pm 0.000$ & $0.045 \pm 0.000$ & $0.243 \pm 0.001$ & $1.145 \pm 0.005$ \\
- & SVM (linear) & $C=0.1$ & $0.491$ & $0.496$ & $0.499$ & --- & $0.369$ \\
- & LogReg + $\phi(x)$ & $\lambda=0.001$ & $0.052$ & $0.051$ & $0.045$ & $0.235$ & $0.075$ \\
+circles & LogReg & $\lambda=0.01$ & $0.491$ & $0.496$ & $0.499$ & $0.693$ & $0.068$ \\
+ & NN & $h=16$, $\lambda=0.001$ & $0.051 \pm 0.000$ & $0.051 \pm 0.000$ & $0.045 \pm 0.000$ & $0.243 \pm 0.001$ & $1.192 \pm 0.043$ \\
+ & SVM (linear) & $C=0.1$ & $0.491$ & $0.496$ & $0.499$ & --- & $0.390$ \\
+ & LogReg + $\phi(x)$ & $\lambda=0.001$ & $0.052$ & $0.051$ & $0.045$ & $0.235$ & $0.078$ \\
 \bottomrule
 \end{tabular}
 \caption{Selected hyperparameters and performance on train/val/test sets for each model and dataset. Errors are classification errors (0--1 loss); BCE is binary cross-entropy. NN results are mean $\pm$ std over 3 seeds. SVM has no probabilistic output, hence no BCE.}
