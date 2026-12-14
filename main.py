@@ -8,6 +8,8 @@ from src.preprocessing import fit_standardizer, apply_standardizer, map_features
 from src.metrics import classification_error, sigmoid, binary_cross_entropy
 from src.models import train_logreg, train_nn, logreg_logits, nn_logits
 from src.plotting import generate_all_plots
+from src.table import generate_table
+from src.checks import check_data_and_preprocessing, check_models_and_gradients
 
 Path("results").mkdir(parents=True, exist_ok=True)
 dataset = ("linear", "xor", "circles")
@@ -177,14 +179,20 @@ for d in dataset:
             print(f"  logreg | lambda={c['lmbda']} | train_err={c['final_train_error']:.4f} | val_err={c['final_val_error']:.4f} | val_bce={c['final_val_bce']:.4f}")
         else:
             print(f"  logreg | lambda={c['lmbda']} | FAILED (nonfinite)")
-    print(f"  -> selected logreg: lambda={best_logreg['lmbda']} (val_err={best_logreg['final_val_error']:.4f})")
+    if best_logreg is None:
+        print("  -> selected logreg: NONE (no model selected: all candidates produced nonfinite values)")
+    else:
+        print(f"  -> selected logreg: lambda={best_logreg['lmbda']} (val_err={best_logreg['final_val_error']:.4f})")
 
     for c in nn_candidates:
         if c["finished"]:
             print(f"  nn | h={c['h']}, lambda={c['lmbda']} | train_err={c['mean_train_error']:.4f} | val_err={c['mean_val_error']:.4f} +- {c['std_val_error']:.4f}")
         else:
             print(f"  nn | h={c['h']}, lambda={c['lmbda']} | FAILED (nonfinite)")
-    print(f"  -> selected nn: h={best_nn['h']}, lambda={best_nn['lmbda']} (val_err={best_nn['mean_val_error']:.4f} +- {best_nn['std_val_error']:.4f})")
+    if best_nn is None:
+        print("  -> selected nn: NONE (no model selected: all candidates produced nonfinite values)")
+    else:
+        print(f"  -> selected nn: h={best_nn['h']}, lambda={best_nn['lmbda']} (val_err={best_nn['mean_val_error']:.4f} +- {best_nn['std_val_error']:.4f})")
 
     for c in svm_candidates:
         print(f"  svm | C={c['C']} | train_err={c['final_train_error']:.4f} | val_err={c['final_val_error']:.4f}")
@@ -250,8 +258,14 @@ for d in ("xor", "circles"):
 
     print(f"[{d} - mapped 3D]")
     for c in logreg_phi_candidates:
-        print(f"  logreg_phi | lambda={c['lmbda']} | train_err={c['final_train_error']:.4f} | val_err={c['final_val_error']:.4f} | val_bce={c['final_val_bce']:.4f}")
-    print(f"  -> selected logreg_phi: lambda={best_logreg_phi['lmbda']} (val_err={best_logreg_phi['final_val_error']:.4f})\n")
+        if c["finished"]:
+            print(f"  logreg_phi | lambda={c['lmbda']} | train_err={c['final_train_error']:.4f} | val_err={c['final_val_error']:.4f} | val_bce={c['final_val_bce']:.4f}")
+        else:
+            print(f"  logreg_phi | lambda={c['lmbda']} | FAILED (nonfinite)")
+    if best_logreg_phi is None:
+        print("  -> selected logreg_phi: NONE (no model selected: all candidates produced nonfinite values)\n")
+    else:
+        print(f"  -> selected logreg_phi: lambda={best_logreg_phi['lmbda']} (val_err={best_logreg_phi['final_val_error']:.4f})\n")
 
     results_b[d] = {
         "scaler_mean": mean_phi.tolist(),
@@ -271,6 +285,11 @@ for d in dataset:
     std = np.array(results_a[d]["scaler_std"])
     X_test_std = apply_standardizer(data["X_test"], mean, std)
     sel_lr = results_a[d]["logreg"]["selected"]
+    sel_nn = results_a[d]["nn"]["selected"]
+
+    if sel_lr is None or sel_nn is None:
+        raise RuntimeError(f"cannot run experiment C on '{d}': no valid model selected in experiment A")
+
     w = np.array(sel_lr["w"])
     b = sel_lr["b"]
     z_test = logreg_logits(X_test_std, w, b)
@@ -380,4 +399,7 @@ for d in dataset:
 with open(Path("results") / "experiment_c.json", "w", encoding="utf-8") as f:
     json.dump(results_c, f, indent=2)
 
+check_data_and_preprocessing()
+check_models_and_gradients()
 generate_all_plots()
+generate_table()
